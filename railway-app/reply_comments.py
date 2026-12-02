@@ -59,6 +59,12 @@ REPLY_AFTER = os.environ.get("REPLY_AFTER", "")
 # 既に返信が付いているコメントはスキップ（手動対応済み・二重返信防止）。
 # Instagram Login API は返信(reply)の作者(from)を返さないため、作者判定ではなく「返信の有無」で守る。
 SKIP_IF_REPLIED = os.environ.get("SKIP_IF_REPLIED", "1") == "1"
+# 常連のIGユーザー名（カンマ区切り）。リポジトリが公開のため名前はコードに書かず、Railwayの環境変数だけで持つ。
+REGULAR_USERNAMES = {
+    u.strip().lstrip("@").lower()
+    for u in os.environ.get("REGULAR_USERNAMES", "").split(",")
+    if u.strip().lstrip("@")
+}
 
 INDEX_PATH = os.path.join(os.path.dirname(__file__), "caption_index.json")
 # 生成モデル。自動返信のテンション（パッション・軽さ）を手動下書きに近づけるため sonnet を使う
@@ -123,6 +129,11 @@ SYSTEM_PROMPT = """あなたは日本酒バー「ポン酒タグラム The Bar�
 - 「水は少し多めをおすすめします🤙」→「なるほど、多めですね🤙 やってみます！」
 - 「この人のお店で日本酒飲んでみたい」→「めっちゃ嬉しいです🍶 ぜひ来てください、全力で選びます！」
 - 「勉強になります」→「ありがとうございます！そう言ってもらえると最高です🍶」
+
+# 常連さんへの入り方
+- 「※この相手は常連です」と添えられた相手には、「いつもありがとうございます」から入り、親しみの一言を添える。
+  ただし馴れ馴れしくしない。内輪ノリにせず、初めて読む人も入れる温度に保つ。
+- その注記が無い相手には「いつも」を使わない（初めての方かもしれないため）。お礼から入るなら「コメントありがとうございます」。
 
 # メディア露出・有名になる系の話題（肯定・前のめり）
 - 「テレビ出れますよね」「有名になりそう」「取材されそう」等には、謙遜で否定せず前向きに乗る。
@@ -410,11 +421,15 @@ ANALYZE_INSTRUCTION = """上記の投稿文脈・店舗情報・誤情報訂正�
 {"label":"...","tier":"auto|review|skip","reply":"...","reflection":"..."}"""
 
 
+REGULAR_NOTE = ("\n\n※この相手は常連です（よくコメントをくれる方）。"
+                "「いつもありがとうございます」から入ってよい。馴れ馴れしくはしない。")
+
+
 def analyze_comment(comment_text: str, context: str, is_rally: bool,
-                    is_followup: bool = False) -> dict:
-    rally_note = ""
+                    is_followup: bool = False, is_regular: bool = False) -> dict:
+    rally_note = REGULAR_NOTE if is_regular else ""
     if is_rally:
-        rally_note = ("\n\n※これは店の返信への相手の『再返信(ラリー)』です。"
+        rally_note += ("\n\n※これは店の返信への相手の『再返信(ラリー)』です。"
                       "時系列を踏まえ、相手が軟化/合流/収束していないか見極める。"
                       "必ず tier=review にする。")
     if is_followup:
@@ -468,8 +483,10 @@ reviseで書き直す時も、元の下書きの熱量・軽さ・パッショ�
 {"verdict":"ok|revise|escalate","revised_reply":"（reviseの時のみ直した全文。トーンは保持）","issues":"判断理由を一行で"}"""
 
 
-def verify_reply(comment_text: str, context: str, draft: str) -> dict:
+def verify_reply(comment_text: str, context: str, draft: str, is_regular: bool = False) -> dict:
     """auto候補の下書きを敵対的に検証する内省パス。"""
+    regular_line = ("# 相手について\n常連さんです（店が確認済み）。「いつもありがとうございます」は事実として扱ってよい。\n\n"
+                    if is_regular else "")
     msg = client.messages.create(
         model=MODEL,
         max_tokens=1024,
@@ -477,7 +494,7 @@ def verify_reply(comment_text: str, context: str, draft: str) -> dict:
         system=VERIFY_PROMPT,
         messages=[{
             "role": "user",
-            "content": f"# 投稿の文脈\n{context}\n\n# 付いたコメント\n{comment_text}\n\n"
+            "content": f"# 投稿の文脈\n{context}\n\n{regular_line}# 付いたコメント\n{comment_text}\n\n"
                        f"# 返信の下書き（これを検証）\n{draft}\n\n上記を検証し、JSONで判定してください。",
         }],
     )
@@ -570,7 +587,8 @@ def main():
     handled, replied = state["handled"], state["replied"]
     print(f"[start] index={len(index)}件, lookback={LOOKBACK}, dry_run={DRY_RUN}, "
           f"LINE={'on' if (LINE_TOKEN and LINE_TO) else 'off'}, "
-          f"reply_after={REPLY_AFTER or '(なし)'}, skip_if_replied={SKIP_IF_REPLIED}")
+          f"reply_after={REPLY_AFTER or '(なし)'}, skip_if_replied={SKIP_IF_REPLIED}, "
+          f"regulars={len(REGULAR_USERNAMES)}人")
 
     try:
         media = fetch_recent_media()
@@ -624,9 +642,11 @@ def main():
             # ラリー締め: この投稿でこの人に返信済みなら followup として扱う
             replied_key = f"{m['id']}:{frm.get('id')}"
             is_followup = replied_key in replied
+            is_regular = username.lower() in REGULAR_USERNAMES
 
             try:
-                res = analyze_comment(text, context, is_rally=False, is_followup=is_followup)
+                res = analyze_comment(text, context, is_rally=False, is_followup=is_followup,
+                                      is_regular=is_regular)
             except Exception as e:
                 # Claude API一時不調等。handledに入れず、次回cronで再試行
                 print(f"  [warn] 分析失敗（次回cronで再試行）: @{username} {type(e).__name__}: {e}")
@@ -652,7 +672,7 @@ def main():
             if tier == "auto":
                 # 投稿前に敵対的検証パス（揚げ足取り対策）
                 try:
-                    v = verify_reply(text, context, reply)
+                    v = verify_reply(text, context, reply, is_regular=is_regular)
                 except Exception as e:
                     # 検証APIの失敗は安全側（人間レビュー）に倒す
                     v = {"verdict": "escalate", "revised_reply": "",

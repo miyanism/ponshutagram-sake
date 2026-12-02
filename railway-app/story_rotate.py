@@ -42,6 +42,9 @@ import urllib.request
 import story_publish  # 同ディレクトリ。post_story / IGAuthError を再利用
 
 SLOTS_UTC = [5, 7, 8, 10, 11, 13]  # 6枠（UTC時）＝ JST 14/16/17/19/20/22時
+# 差し込み専用の枠（UTC時）＝ JST 15/18時。overrides にその日×その枠の指定がある時だけ投稿し、無ければ何もしない。
+# 通常ローテ（6枠/日）の巡回順は変えない。cron に 6,9 を足して使う（0 5,6,7,8,9,10,11,13 * * *）。
+EXTRA_SLOTS_UTC = [6, 9]
 IMAGE_BASE = os.environ.get(
     "STORY_IMAGE_BASE",
     "https://miyanism.github.io/ponshutagram-sake/ig-stories/")
@@ -87,8 +90,12 @@ def find_override(now_utc: datetime.datetime, overrides: list):
     if not overrides:
         return None
     jst = now_utc + datetime.timedelta(hours=9)
-    slot_utc = SLOTS_UTC[SLOTS_UTC.index(now_utc.hour)] if now_utc.hour in SLOTS_UTC \
-        else SLOTS_UTC[_nearest_slot(now_utc.hour)]
+    if now_utc.hour in EXTRA_SLOTS_UTC:
+        slot_utc = now_utc.hour          # 差し込み専用枠は丸めない（14時の指定を15時に食わせない）
+    elif now_utc.hour in SLOTS_UTC:
+        slot_utc = now_utc.hour
+    else:
+        slot_utc = SLOTS_UTC[_nearest_slot(now_utc.hour)]
     slot_jst = (slot_utc + 9) % 24
     for o in overrides:
         if o.get("date") == jst.date().isoformat() and int(o.get("slot_jst", -1)) == slot_jst:
@@ -120,6 +127,9 @@ def main():
         images = manifest["images"]
         idx = pick_index(now, len(images))
         ov = find_override(now, manifest.get("overrides", []))
+        if now.hour in EXTRA_SLOTS_UTC and not ov:
+            print(f"[skip] {now.isoformat()} 差し込み専用枠（JST {(now.hour + 9) % 24}時）に指定なし＝投稿しない")
+            return
         fname = ov or images[idx]
         url = IMAGE_BASE + fname
         kind = "video" if fname.lower().endswith((".mp4", ".mov")) else "image"

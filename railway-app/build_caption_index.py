@@ -258,8 +258,40 @@ def build_sakev2_entries(dirpath: str) -> list:
     return out
 
 
+EVENTS_DIR = os.path.join(os.path.dirname(__file__), "events")
+
+
+def build_event_entries(dirpath: str) -> list:
+    """店のイベント告知投稿（source="event"）。railway-app/events/<識別子>.md を1件ずつ。
+    folder＝ファイル名（例 `20261217_獺祭`＝IGキャプション末尾の `投稿:event/20261217_獺祭` と同じ）。
+    facts＝本文。HTMLコメント（<!-- -->）は取り除く＝告知の版の切り替え待ちの文言を bot に渡さないため。"""
+    try:
+        names = sorted(n for n in os.listdir(dirpath) if n.endswith(".md"))
+    except Exception:
+        return []
+    out = []
+    for n in names:
+        md = re.sub(r"<!--.*?-->", "", read(os.path.join(dirpath, n)), flags=re.S).strip()
+        t = re.search(r"^#\s+(.+)$", md, re.M)
+        ident = n[:-3]
+        out.append({
+            "source": "event",
+            "folder": ident,
+            "theme": t.group(1).strip() if t else ident,
+            "caption": "",
+            "caption_norm": "",
+            "slide_text": "", "note": "", "script": "",
+            "facts": cap("facts", md),
+        })
+    return out
+
+
 def main():
     by_key = {}   # (source, folder) -> entry ；先に入れた方を優先（output/short 優先）
+
+    # 0) 店のイベント告知（railway-app/events/。リポジトリ内なのでクラウドの再生成でも読める）
+    for ev in build_event_entries(EVENTS_DIR):
+        by_key[(ev["source"], ev["folder"])] = ev
 
     def add(entry):
         if not entry:
@@ -331,7 +363,8 @@ def main():
     print(f"[done] {len(entries)} entries -> {OUT_PATH}")
     n_zu = sum(1 for e in entries if e["source"] == "zukan")
     n_s2 = sum(1 for e in entries if e["source"] == "sakev2")
-    print(f"       scenario={n_sc}  short={n_sh}  zukan={n_zu}  sakev2={n_s2}  (過去投稿の保持={kept})")
+    n_ev = sum(1 for e in entries if e["source"] == "event")
+    print(f"       scenario={n_sc}  short={n_sh}  zukan={n_zu}  sakev2={n_s2}  event={n_ev}  (過去投稿の保持={kept})")
     # 直近の追加分が入っているか軽く可視化
     recent = [e["folder"] for e in entries
               if any(k in e["folder"] for k in ("冷や", "果実", "紀土", "日本酒度", "磨き", "かたの桜", "みむろ", "仙介"))]

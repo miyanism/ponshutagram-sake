@@ -254,7 +254,7 @@ def normalize(text: str) -> str:
 
 
 # ソース明示タグ:  投稿:short/日々醸造_日日山田錦_20260515  /  投稿:scenario/20260428_おっちゃん酒
-SOURCE_TAG = re.compile(r"(short|scenario|zukan|sakev2)/([^\s#、。,]+)")
+SOURCE_TAG = re.compile(r"(short|scenario|zukan|sakev2|event)/([^\s#、。,]+)")
 # 無印の旧タグ（scenario扱い）:  投稿:20260428_おっちゃん酒
 BARE_TAG = re.compile(r"\d{8}_[^\s#、。,/]+")
 
@@ -363,6 +363,16 @@ def build_context(entry) -> str:
             body += f"\n\n事実ガード／出典（ここに立脚。使ってよい事実と使わない表現を含む）:\n{entry['facts']}"
         if entry.get("script"):
             body += f"\n\n動画台本（読み上げ文言）:\n{entry['script']}"
+    elif entry.get("source") == "event":
+        # 店のイベント告知（railway-app/events/）。日時・価格・予約は下の事実だけで答える。
+        body = ("【返信トーン指針】この投稿は店のイベント告知。盛り上げ役のトーン（体温・遊び）で、"
+                "楽しみにしてくれる気持ちに素直に乗る。来店を押し売りしない。"
+                "日時・価格・予約・内容を聞かれたら、下の『使ってよい事実』だけで答え、"
+                "『使わない表現』は絶対に使わない。ここに無い数字・銘柄名・産地・在庫の話は創作しない"
+                "（分からない点は当日スタッフに、または決まり次第お知らせ、と案内）。\n\n"
+                f"イベント: {entry['theme']}")
+        if entry.get("facts"):
+            body += f"\n\n{entry['facts']}"
     elif entry.get("source") == "short":
         # 日本酒紹介動画: 銘柄の魅力を伝え、来店・飲み比べ・体験に繋げるトーン
         body = ("【返信トーン指針】この投稿は特定銘柄の紹介動画。コメントには銘柄の魅力・造りの面白さを伝え、"

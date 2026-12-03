@@ -21,7 +21,7 @@ REFRESH_TOKEN = os.environ["GOOGLE_REFRESH_TOKEN"]
 LINE_TOKEN    = os.environ.get("LINE_CHANNEL_TOKEN", "")   # 打ち止め通知用（未設定なら通知なし）
 LINE_TO       = os.environ.get("LINE_TO_USER_ID", "")
 
-RESERVE_URL   = "https://www.tablecheck.com/shops/ponshutagram/reserve?utm_source=line"
+RESERVE_URL   = "https://www.tablecheck.com/shops/ponshutagram/reserve?utm_source=google"
 BRANCH        = "main"
 SHEET_ID      = "1EVZQNXnRGx0Pf4m9RWWXBFrtXoa0le43IGP6dGkgEKk"
 

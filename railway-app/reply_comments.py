@@ -254,7 +254,7 @@ def normalize(text: str) -> str:
 
 
 # ソース明示タグ:  投稿:short/日々醸造_日日山田錦_20260515  /  投稿:scenario/20260428_おっちゃん酒
-SOURCE_TAG = re.compile(r"(short|scenario|zukan|sakev2|event)/([^\s#、。,]+)")
+SOURCE_TAG = re.compile(r"(short|scenario|zukan|sakev2|event|threads)/([^\s#、。,]+)")
 # 無印の旧タグ（scenario扱い）:  投稿:20260428_おっちゃん酒
 BARE_TAG = re.compile(r"\d{8}_[^\s#、。,/]+")
 

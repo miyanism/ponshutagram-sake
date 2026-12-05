@@ -28,6 +28,7 @@ TableCheck には新しく接続しない（LINE botが15〜30分おきに読ん
   CROWD_IMAGE_BASE      … 省略可（画像の公開URLのベース。crowd_N.jpg をこの下に置く）
   CROWD_STATUS_URL      … 省略可（LINE混雑botの /status）
   CROWD_MAX_AGE_MIN     … 省略可（鮮度の閾値・分。既定 40）
+  RAILWAY_TOKEN         … 週1回（月曜18時台）のトークン自動更新で、共有変数 IG_SAKE_ACCESS_TOKEN を上書きするため
   LINE_CHANNEL_TOKEN / LINE_TO_USER_ID … 失敗通知先（共有変数）
 
 使い方（ローカル検証）:
@@ -115,6 +116,37 @@ def decide(status: dict, now_utc: datetime.datetime):
     return "post", stage_file(groups, int(last.get("nightTables") or 0))
 
 
+REFRESH_WEEKDAY_JST = 0   # 月曜
+REFRESH_HOUR_JST = 18     # 18:05 の回でだけ更新（週1回）
+
+
+def maybe_refresh_sake_token(now_utc: datetime.datetime):
+    """週1回（月曜18時台の回）、sake の長期トークンを延長し、共有変数 IG_SAKE_ACCESS_TOKEN を上書きする。
+    bar の ig_token_refresh.py の関数を再利用（既存サービス・bar の変数には触らない）。
+    休業日でも走る（投稿判定より前）。失敗してもこの回の投稿は止めず、LINE で知らせる。"""
+    global SAKE_TOKEN
+    jst = now_utc.astimezone(JST)
+    if not (jst.weekday() == REFRESH_WEEKDAY_JST and jst.hour == REFRESH_HOUR_JST):
+        return
+    import ig_token_refresh as itr
+    try:
+        if not itr.RAILWAY_TOKEN:
+            raise RuntimeError("RAILWAY_TOKEN 未設定（トークン自動更新ができない）")
+        res = itr.refresh_token(SAKE_TOKEN)
+        new_token = res["access_token"]
+        expiry = itr.expiry_from_now(int(res["expires_in"]), now_utc)
+        itr.railway_upsert_shared("IG_SAKE_ACCESS_TOKEN", new_token)
+        SAKE_TOKEN = new_token
+        msg = f"🔑 {TAG}：@{SAKE_USERNAME} のトークンを更新しました（期限 {expiry.astimezone(JST):%Y-%m-%d}）"
+        print(msg)
+        story_rotate.notify_line(msg)
+    except Exception as e:
+        msg = (f"❌ {TAG}：@{SAKE_USERNAME} のトークン自動更新に失敗（このままだと約60日で失効）\n"
+               f"{type(e).__name__}: {str(e)[:300]}")
+        print(f"[WARN] {msg}")
+        story_rotate.notify_line(msg)
+
+
 def fetch_status() -> dict:
     with urllib.request.urlopen(STATUS_URL, timeout=30) as r:
         return json.load(r)
@@ -147,6 +179,9 @@ def main():
     if args.groups is not None:
         print(f"[stage] groups={args.groups} → {stage_file(args.groups, 0)}")
         return
+
+    if not args.dry and SAKE_TOKEN:
+        maybe_refresh_sake_token(now)
 
     try:
         status = fetch_status()

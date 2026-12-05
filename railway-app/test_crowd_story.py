@@ -70,5 +70,27 @@ class DecideTest(unittest.TestCase):
         self.assertEqual(cs.decide(status(2, now=t), t)[0], "skip")
 
 
+class RefreshTest(unittest.TestCase):
+    def test_only_monday_18(self):
+        import ig_token_refresh as itr
+        calls = []
+        orig = (itr.refresh_token, itr.railway_upsert_shared, cs.story_rotate.notify_line, itr.RAILWAY_TOKEN)
+        itr.refresh_token = lambda t: calls.append("refresh") or {"access_token": "NEW", "expires_in": 5184000}
+        itr.railway_upsert_shared = lambda n, v: calls.append(("upsert", n, v))
+        cs.story_rotate.notify_line = lambda m: calls.append("line")
+        itr.RAILWAY_TOKEN = "x"
+        try:
+            cs.SAKE_TOKEN = "OLD"
+            cs.maybe_refresh_sake_token(jst(2026, 12, 8, 18, 5))   # 火曜＝何もしない
+            self.assertEqual(calls, [])
+            cs.maybe_refresh_sake_token(jst(2026, 12, 7, 19, 5))   # 月曜19時＝何もしない
+            self.assertEqual(calls, [])
+            cs.maybe_refresh_sake_token(jst(2026, 12, 7, 18, 5))   # 月曜18時＝更新
+            self.assertIn(("upsert", "IG_SAKE_ACCESS_TOKEN", "NEW"), calls)
+            self.assertEqual(cs.SAKE_TOKEN, "NEW")
+        finally:
+            itr.refresh_token, itr.railway_upsert_shared, cs.story_rotate.notify_line, itr.RAILWAY_TOKEN = orig
+
+
 if __name__ == "__main__":
     unittest.main()

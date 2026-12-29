@@ -3960,6 +3960,39 @@
   "script": ""
  },
  {
+  "source": "scenario",
+  "folder": "20261229_升",
+  "theme": "升",
+  "caption": "",
+  "caption_norm": "",
+  "slide_text": "",
+  "note": "### 【0–3秒｜フック（A断片型）】\n\n> 「居酒屋でなみなみ注がれる升を見るたび、なんで米を測るやつが酒の受け皿になったんやろ、って思っていました。」\n\n【テロップ】\n1行目: 居酒屋でなみなみ注がれる升\n2行目: なんで米を測るやつが\n3行目: 酒の受け皿になったんやろ\n\n### 【4–6秒｜即答断言】\n\n> 「実はこれ、たった60年前に始まった話です。」\n\n### 【7–18秒｜根拠①（直接原因・物語前半）】\n\n> 「升はもともと、米や酒を量るための道具。織田信長や豊臣秀吉の時代に形が整って、江戸時代の初めに、今の一合＝180ミリリットルという規格が固まったんです。」\n\n【挿絵①｜0:11に挿入】（「織田信長や豊臣秀吉の時代に形が整って」に重ねる）\n- ファイル: illustrations_升/illustration_1.png\n- 内容: 江戸時代の米蔵で、木製の升に米を量り入れる手元（顔は映さない）\n- 英語プロンプト: Close-up of a pair of hands holding a square wooden masu box (a perfectly square, open-top box made of pale hinoki cypress with interlocking finger joints at the corners, straight flat sides) filled level with uncooked white rice, above a large rice chest inside an old Edo-period Japanese granary, straw rice bales in the blurred background, warm lantern light, cinematic atmospheric moody lighting, muted amber and wood tones, vertical composition, the measuring box must be square not round, no text, no letters, no visible faces (hands only)\n\n### 【19–20秒｜哲学①】\n\n> 「升の歴史は、奈良時代から始まりました。」\n\n### 【21–32秒｜根拠②（構造・波及・物語後半）】\n\n> 「でも、升で酒を飲む文化が広まったのは、1966年。計量法が変わって、升の検定が不要になって、作るコストが下がったことが、きっかけでした。」\n\n【テロップ】\n1行目: 升で酒を飲む文化が広まったのは\n2行目: **1966年**\n3行目: 計量法が変わって///検定が不要になった\n\n【挿絵②｜0:27に挿入】（「作るコストが下がったことが、きっかけでした」に重ねる）\n- ファイル: illustrations_升/illustration_2.png\n- 内容: 居酒屋のカウンターで、升になみなみと酒が注がれる瞬間（提供者の顔は映さない）\n- 英語プロンプト: A single square wooden masu box made of pale hinoki cypress with finger-jointed corners, standing directly on a dark izakaya counter, filled to the brim with clear transparent sake, calm liquid surface reflecting warm light, a thin stream of clear sake pouring in from above from a plain unlabeled white ceramic tokkuri at the top edge, only liquid and no rice, no grains, no drinking glass, no glass inside the box, no saucer, no bottles in the background, plain dark blurred background, cinematic atmospheric moody lighting, muted amber and wood tones, vertical composition, no text, no letters, no visible faces\n\n### 【33–34秒｜哲学②】\n\n> 「ここで升には、もう一つの時間がつく。」\n\n### 【35–45秒｜根拠③（心の声代弁・深層接続）】\n\n> 「結婚式やお祝いの席で、ずっと昔からあるものだと思っていた升酒。その\"ずっと\"は、今の50代後半から60代の人が生まれた頃に、始まったばかりだったんです。」\n\n### 【46–52秒｜再定義】\n\n> 「なみなみ注がれる升を見る。意外かもしれませんが、伝統の演出じゃなかった。」\n>\n> **「升は、そもそもはかりだった。」**\n\n### 【53–60秒｜ミヤーンの視点（ブラックアウト着地）】\n\n> 「そんな升が教えてくれるのは、古いものにも新しい顔があるということです。見慣れた光景ほど、生まれはまだ若いものが多い。」\n\n⚠️ 締め＝断言でブラックアウト着地で終える。固定署名はシナリオに書かない（movie自動付与）。\n\n---",
+  "facts": "",
+  "script": ""
+ },
+ {
+  "source": "scenario",
+  "folder": "20261229_新酒番船",
+  "theme": "新酒番船",
+  "caption": "",
+  "caption_norm": "",
+  "slide_text": "",
+  "note": "### 【0–3秒｜フック（A断片型）】\n\n> 「蔵元のSNSに『新酒入荷』。その四文字、あったら手が止まりません？」\n\n【テロップ】\n1行目: 蔵元のSNSに\n2行目: 「新酒入荷」\n3行目: その四文字、手が止まりません？\n\n### 【4–6秒｜即答断言】\n\n> 「でもこれ、現代の宣伝文句じゃないです。」\n\n### 【7–18秒｜根拠①（直接原因・物語前半）】\n\n> 「江戸時代、大阪と西宮の酒問屋が、新酒を江戸へ運ぶ船の速さを競っていました。『新酒番船』っていう、本物のガチレースです。寛政2年の記録には、57時間で着いた船も残っています。」\n\n【挿絵①｜0:10に挿入】（「江戸時代、大阪と西宮の酒問屋が」に重ねる）\n- ファイル: illustrations_新酒番船/illustration_1.png\n- 内容: 江戸時代の港、帆を張った樽廻船が何艘も並んで出航を待つ情景（人物の顔は映さない・後ろ姿か手元）\n- 英語プロンプト: Edo-period Japanese harbor at dawn, several traditional Japanese wooden cargo ships (bezaisen, taru-kaisen) moored side by side ready to depart, each ship has exactly one single thick mast with one very large plain white rectangular square sail, high curved stern, broad wooden hull, cargo of plain bundles fully wrapped in rough brown woven straw mats and tied with rope, completely blank without any label or marking, stacked on deck, mist over calm water, in the style of a realistic historical Japanese scene, no western ships, no rope ladders, no multiple masts, no hats, cinematic atmospheric moody lighting, muted indigo and amber tones, vertical composition, no text, no letters, no people's faces (silhouettes or backs only)\n\n### 【19–20秒｜哲学①】\n\n> 「一番に、名前がつく。これが『惣一番』。」\n\n### 【21–32秒｜根拠②（構造・波及・物語後半）】\n\n> 「一番に着いた船は、一年間優先的に荷物を運べて、しかも酒は高値で取引されました。つまり\"一番乗り\"の価値を、江戸の人はちゃんと設計していたんです。」\n\n【テロップ】\n1行目: 一番の船は\n2行目: 一年間、優先的に荷を運べた\n3行目: 一番乗りの価値は、江戸で**設計**されていた\n\n【挿絵②｜0:28に挿入】（「しかも酒は高値で取引されました」に重ねる）\n- ファイル: illustrations_新酒番船/illustration_2.png\n- 内容: 一番乗りの船に幟（のぼり）が立てられ、港町の人々が出迎える賑わい（遠景・群衆の表情は映さない）\n- 英語プロンプト: Wide shot of an Edo-period Japanese port town at dusk, one traditional Japanese wooden cargo ship (bezaisen) with exactly one mast and one large plain white rectangular square sail arriving at the pier, cargo of plain bundles fully wrapped in rough brown woven straw mats and tied with rope, completely blank without any label or marking, stacked on its deck, a tall narrow plain red vertical nobori banner without any pattern or crest standing at the bow, crowd of townspeople in kimono seen from behind on the pier raising their arms in welcome, tiled-roof wooden storehouses and paper lanterns without writing, cinematic atmospheric moody lighting, muted indigo and amber tones, vertical composition, no text, no letters, no symbols, no dragon, no visible faces\n\n### 【33–34秒｜哲学②】\n\n> 「でも、人々が競っていたのは、船だけじゃないんです。」\n\n### 【35–45秒｜根拠③（心の声代弁・深層接続）】\n\n> 「新酒、初物、初競り、初夢。日本人は、昔から『初』が大好き。新酒番船は、その性分が、たまたま船の形をしていただけ。」\n\n### 【46–52秒｜再定義】\n\n> 「『新酒入荷』の投稿に、指が止まる。それは乗せられてるんじゃないんです。」\n>\n> **「初モノ好きは、江戸の血筋。」**\n\n### 【53–60秒｜ミヤーンの視点（ブラックアウト着地）】\n\n> 「300年前の江戸っ子も、あなたと同じ指で、同じものに惹かれてたんです。乗せられてるんじゃない。もう、日本人はずっとそうだったんです。」\n\n⚠️ 締め＝断言でブラックアウト着地で終える。固定署名はシナリオに書かない（movie自動付与）。\n\n---",
+  "facts": "",
+  "script": ""
+ },
+ {
+  "source": "scenario",
+  "folder": "20261229_飲めない地酒",
+  "theme": "飲めない地酒",
+  "caption": "",
+  "caption_norm": "",
+  "slide_text": "",
+  "note": "# 11億円で酒を10倍造る島根の蔵、最初の届け先は県内だった\n\n島根県雲南市の田部竹下酒造が、約11億円をかけて新しい酒蔵を建てています。生産量は今の約10倍になるそうです。11億円と10倍と聞いて、僕は輸出の話だと思いながら読み進めました。\n\n## 会長が最初に話したこと\n\n12月14日、蔵は島根県・雲南市と覚書を結びました。県と市が合わせて最大で約2億2千万円を助成し、新しい蔵は2027年5月の操業を目指しています。\n\n調印の日、浅田伸二会長はこう話しています。\n\n「地元の方が『お酒がない。飲みたいけど飲めない』というたくさんの声を聞いているので、まずは県内の方に飲んでいただいて、それから輸出を一生懸命していきたい」\n\n海外の前に、まず県内。地元の人が、地元の酒を買えずにいたわけです。\n\n**10倍の最初の宛先は、海の向こうではありませんでした。**\n\n## 150年前に預けた酒造り\n\nこの蔵の成り立ちも、少し変わっています。\n\n1866年、たたら製鉄で知られる田部家が、酒造りの権利を傘下の庄屋だった竹下家に譲りました。引き受けたのは6代目の竹下理八。そこから竹下本店として、およそ150年、酒が造られてきました。\n\n2022年、後継ぎの問題から竹下本店は販売を終え、酒造りは田部家へ戻ります。新しく迎えた杜氏と仕込んだ酒に付けた名前が「理八」でした。150年前に引き受けてくれた当主の名前です。\n\n**名前を残して、そこで終わりにはしませんでした。**\n\n## 増やすと味が落ちるのか\n\n量を10倍と聞くと、味が変わるのではと心配になります。\n\n県の発表を読むと、新しい蔵は温度と湿度を管理する設備を入れて、冬が中心だった酒造りを一年中できるようにするものです。今の蔵は冬の寒さに頼っているので、仕込める月が限られます。急いで造るのではなく、季節に縛られずに造る。そういう増やし方です。\n\n操業後3年間で増やす人手は4人の計画です。大きな工場を建てるというより、造れる月を増やす計画に見えます。\n\n会長の言葉どおりなら、理八は地元で足りなくなるほど求められていたことになります。売れた地酒は、遠くへ出ていくほど、地元の人の手から離れていきます。理八の10倍は、その流れを足元へ引き戻すための数字です。\n\n**増やすのは、地元のため。**\n\n継いだ酒造りを本当に地元へ返すには、名前だけでなく、地元の人の手に届く量まで要るのだと思います。\n\nあなたの地元にも、最近見かけなくなった地元の酒があれば、その名前を一度思い出してみてください。\n\n毎朝1本、日本酒業界のニュースを書いています。\nフォローすると朝に届きます。\n\n---\n\n出典・参考\n・TSKさんいん中央テレビ「生産量約10倍に増強『田部竹下酒造』が新工場 総投資額約11億円 島根県と雲南市が最大2億円超を支援」（FNNプライムオンライン・2026年12月14日）\nhttps://www.fnn.jp/articles/-/1171228\n・島根県「“株式会社田部竹下酒造”が神原企業団地で酒蔵工場を建設～県・雲南市と覚書調印～」（報道発表資料・2026年12月7日）\nhttps://www.pref.shimane.lg.jp/press_release/2026/ggcfktyrbpwr.html\n・田部竹下酒造「田部竹下酒造の歴史」（公式サイト）\nhttps://www.tanabe-takeshita.com/history.html\n・田部竹下酒造「新ブランド『理八(りはち)』発売のご案内」（公式サイト・2023年12月23日）\nhttps://www.tanabe-takeshita.com/news/35/",
+  "facts": "",
+  "script": ""
+ },
+ {
   "source": "short",
   "folder": "はつもみぢ_原田特別純米酒_20260515",
   "theme": "はつもみぢ 原田特別純米酒",

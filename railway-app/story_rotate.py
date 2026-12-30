@@ -45,6 +45,9 @@ SLOTS_UTC = [5, 7, 8, 10, 11, 13]  # 6枠（UTC時）＝ JST 14/16/17/19/20/22�
 # 差し込み専用の枠（UTC時）＝ JST 15/18時。overrides にその日×その枠の指定がある時だけ投稿し、無ければ何もしない。
 # 通常ローテ（6枠/日）の巡回順は変えない。cron に 6,9 を足して使う（0 5,6,7,8,9,10,11,13 * * *）。
 EXTRA_SLOTS_UTC = [6, 9]
+# 定期のストーリーズを出さない日（JST）。2026-12-30 オーナー指示＝12/30・12/31は既存の分を止める。
+# overrides（差し込み）はこの日でも出す。日付が過ぎれば自動で元に戻る。crowd_story.py も同じ一覧を見る。
+PAUSE_DATES_JST = {"2026-12-30", "2026-12-31"}
 IMAGE_BASE = os.environ.get(
     "STORY_IMAGE_BASE",
     "https://miyanism.github.io/ponshutagram-sake/ig-stories/")
@@ -103,6 +106,11 @@ def find_override(now_utc: datetime.datetime, overrides: list):
     return None
 
 
+def is_paused(now_utc: datetime.datetime) -> bool:
+    """定期のストーリーズを止める日（JST）か。"""
+    return (now_utc + datetime.timedelta(hours=9)).date().isoformat() in PAUSE_DATES_JST
+
+
 def pick_index(now_utc: datetime.datetime, n: int) -> int:
     """状態を持たない巡回index。今の時刻がどの枠かを判定し、日付序数×6＋枠index を n で割る。"""
     hour = now_utc.hour
@@ -129,6 +137,9 @@ def main():
         ov = find_override(now, manifest.get("overrides", []))
         if now.hour in EXTRA_SLOTS_UTC and not ov:
             print(f"[skip] {now.isoformat()} 差し込み専用枠（JST {(now.hour + 9) % 24}時）に指定なし＝投稿しない")
+            return
+        if is_paused(now) and not ov:
+            print(f"[skip] {now.isoformat()} 定期分を止める日（PAUSE_DATES_JST）＝投稿しない")
             return
         fname = ov or images[idx]
         url = IMAGE_BASE + fname

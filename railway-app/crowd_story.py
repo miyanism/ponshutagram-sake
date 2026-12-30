@@ -90,6 +90,8 @@ def decide(status: dict, now_utc: datetime.datetime):
     jst = now_utc.astimezone(JST)
     if jst.hour not in OPEN_HOURS_JST:
         return "skip", f"営業時間外（JST {jst:%H:%M}）"
+    if story_rotate.is_paused(now_utc):
+        return "skip", "定期分を止める日（PAUSE_DATES_JST）"
     if jst.weekday() == 1 and jst.hour >= 23:  # 火曜23時以降＝営業終了（LINE botと同じ判定）
         return "skip", "火曜23時以降＝営業終了"
 

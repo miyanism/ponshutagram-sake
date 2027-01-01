@@ -47,7 +47,8 @@ SLOTS_UTC = [5, 7, 8, 10, 11, 13]  # 6枠（UTC時）＝ JST 14/16/17/19/20/22�
 EXTRA_SLOTS_UTC = [6, 9]
 # 定期のストーリーズを出さない日（JST）。2026-12-30 オーナー指示＝12/30・12/31は既存の分を止める。
 # overrides（差し込み）はこの日でも出す。日付が過ぎれば自動で元に戻る。crowd_story.py も同じ一覧を見る。
-PAUSE_DATES_JST = {"2026-12-30", "2026-12-31"}
+PAUSE_DATES_JST = {"2026-12-30", "2026-12-31"} | {f"2027-01-{d:02d}" for d in range(1, 32)}
+# 2027-01-01 オーナー指示「止めて」：1月版に入れ替えるまで12月の33本を止める（差し込み overrides は出る）。入れ替えの時にこの1月分を外す
 IMAGE_BASE = os.environ.get(
     "STORY_IMAGE_BASE",
     "https://miyanism.github.io/ponshutagram-sake/ig-stories/")
